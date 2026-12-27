@@ -1,0 +1,9 @@
+matplotlib==3.11.2
+matplotlib-inline==0.2.1
+numpy==2.4.4
+pandas==3.0.2
+pillow==12.2.0
+scikit-learn==1.9.1
+streamlit==1.56.0
+torch==2.16.0
+torchvision==0.29.2

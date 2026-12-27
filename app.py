@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+from PIL import Image, ImageOps
 
 import backend
 import weather
@@ -16,7 +17,7 @@ import weather
 # ---------- things you can edit ----------
 DEFAULT_LANG = "bn"                 # "bn" = Bangla, "en" = English
 LAYOUT = "centered"                 # "centered" looks like a phone app, "wide" fills the screen
-TEAM = "Member 1 · Member 2 · Member 3"
+TEAM = "Tarin Sultana Ishpa · Jannatul Nayeem Sumi"
 DATASET_CREDIT = "RiceLeafBD (write the authors and licence from the dataset page)"
 HELPLINE = "16123"                  # agriculture call-centre number. Check it before you show it, or set ""
 MIN_PLANT_SHARE = 0.08              # less leaf-coloured area than this triggers the "does not look like a leaf" warning
@@ -388,7 +389,8 @@ with tab_home:
             cols = st.columns(len(samples))
             for col, path in zip(cols, samples):
                 key = path.stem.replace("_", " ")
-                col.image(str(path), caption=t["names"].get(key, key))
+                col.image(ImageOps.fit(ImageOps.exif_transpose(Image.open(path)).convert("RGB"), (400, 400)),
+                          caption=t["names"].get(key, key))
                 if wide_button(col, t["use"], key=f"use_{path.stem}"):
                     st.session_state["sample"] = str(path)
                     st.rerun()

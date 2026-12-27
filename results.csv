@@ -1,0 +1,5 @@
+,test_accuracy,test_macro_f1
+Baseline: logistic regression (colour),0.766,0.783
+Random forest (colour),0.834,0.849
+ResNet18 (fine-tuned),0.961,0.962
+MobileNetV2 (fine-tuned),0.946,0.951
